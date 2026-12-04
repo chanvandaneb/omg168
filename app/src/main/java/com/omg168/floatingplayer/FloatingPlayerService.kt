@@ -155,6 +155,28 @@ class FloatingPlayerService : Service() {
                 )
             )
 
+            val closeBtn = TextView(this).apply {
+                text = "✕"
+                textSize = 14f
+                setTextColor(Color.WHITE)
+                gravity = Gravity.CENTER
+                background = GradientDrawable().apply {
+                    shape = GradientDrawable.OVAL
+                    setColor(Color.parseColor("#AA000000"))
+                }
+                setOnClickListener {
+                    playerContainer?.visibility = View.GONE
+                    isPlayerVisible = false
+                }
+            }
+            val closeSize = (28 * resources.displayMetrics.density).toInt()
+            val closeParams = FrameLayout.LayoutParams(closeSize, closeSize).apply {
+                gravity = Gravity.TOP or Gravity.END
+                topMargin = (6 * resources.displayMetrics.density).toInt()
+                rightMargin = (6 * resources.displayMetrics.density).toInt()
+            }
+            container.addView(closeBtn, closeParams)
+
             val widthPx = (340 * resources.displayMetrics.density).toInt()
             val heightPx = (220 * resources.displayMetrics.density).toInt()
             val params = WindowManager.LayoutParams(
